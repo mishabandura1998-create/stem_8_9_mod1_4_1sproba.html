@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>STEM — Захищений тест (1 спроба)</title>
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: #111827;
+            --card-border: #1f2937;
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --danger: #ef4444;
+            --danger-bg: rgba(239, 68, 68, 0.14);
+            --success: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            position: relative;
+        }
+
+        #live-watermark {
+            position: fixed;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            pointer-events: none;
+            z-index: 50;
+            display: flex;
+            flex-wrap: wrap;
+            align-content: space-around;
+            justify-content: space-around;
+            transform: rotate(-24deg);
+            opacity: 0.085;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #93c5fd;
+            animation: driftWatermark 18s linear infinite alternate;
+        }
+
+        @keyframes driftWatermark {
+            0% { transform: rotate(-24deg) translate(-20px, -20px); }
+            100% { transform: rotate(-24deg) translate(25px, 25px); }
+        }
+
+        .wm-item {
+            padding: 28px 36px;
+            white-space: nowrap;
+        }
+
+        #anti-cheat-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 17, 0.98);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            z-index: 99999;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        #anti-cheat-overlay.active {
+            display: flex;
+        }
+
+        .shield-pulse {
+            font-size: 64px;
+            margin-bottom: 14px;
+            animation: pulseAnim 1s infinite;
+        }
+
+        @keyframes pulseAnim {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .overlay-title {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--danger);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .overlay-reason {
+            background: var(--danger-bg);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            max-width: 440px;
+        }
+
+        .overlay-desc {
+            font-size: 15px;
+            color: #cbd5e1;
+            max-width: 460px;
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 680px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            position: relative;
+            z-index: 10;
+            transition: filter 0.04s linear, opacity 0.04s linear;
+        }
+
+        .app-card.blurred {
+            filter: blur(28px) brightness(0.3);
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--danger-bg);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--danger);
+            box-shadow: 0 0 8px var(--danger);
+        }
+
+        h1 {
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+            color: #ffffff;
+            line-height: 1.25;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.55;
+            margin-bottom: 20px;
+        }
+
+        .shield-box {
+            background: #0d1322;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+        }
+
+        .shield-box-title {
+            color: #60a5fa;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .shield-list {
+            margin: 0;
+            padding-left: 18px;
+            color: #cbd5e1;
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+
+        .shield-list li {
+            margin-bottom: 7px;
+        }
+
+        .shield-list li strong {
+            color: #ffffff;
+        }
+
+        code {
+            background: #1e293b;
+            color: #93c5fd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            background: #0b1120;
+            border: 1.5px solid #334155;
+            color: #ffffff;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-bottom: 16px;
+            outline: none;
+            -webkit-user-select: text;
+            user-select: text;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 15px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            max-width: 300px;
+        }
+
+        .quiz-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .q-counter {
+            background: #1e293b;
+            color: #93c5fd;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .timer-pill {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #fbbf24;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 6px 12px;
+            border-radius: 8px;
+        }
+
+        .timer-pill.critical {
+            background: var(--danger-bg);
+            border-color: var(--danger);
+            color: #f87171;
+            animation: pulseAnim 0.7s infinite;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+
+        .module-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .question-title {
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.4;
+            margin-bottom: 18px;
+            text-shadow: 0.5px 0 0 rgba(59, 130, 246, 0.25), -0.5px 0 0 rgba(239, 68, 68, 0.2);
+        }
+
+        .trap-alert {
+            display: none;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger);
+            color: #fca5a5;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .opt-btn {
+            background: #0f172a;
+            border: 1.5px solid #1e293b;
+            color: #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 16px;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.4;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .opt-btn:hover, .opt-btn:active {
+            border-color: var(--primary);
+            background: #172554;
+        }
+
+        .opt-key {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #1e293b;
+            color: #93c5fd;
+            font-weight: 800;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .score-badge {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 136px;
+            height: 136px;
+            border-radius: 50%;
+            background: #0f172a;
+            border: 4px solid var(--primary);
+            margin: 10px auto 16px auto;
+        }
+
+        .score-num {
+            font-size: 32px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .score-grade {
+            font-size: 13px;
+            font-weight: 700;
+            color: #60a5fa;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .metric-card {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+
+        .metric-val {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 3px;
+        }
+
+        .metric-lbl {
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        .security-log {
+            background: #090d16;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 12px 14px;
+            max-height: 190px;
+            overflow-y: auto;
+            font-size: 12.5px;
+            margin-bottom: 18px;
+        }
+
+        .log-entry {
+            padding: 6px 0;
+            border-bottom: 1px solid #1e293b;
+            color: #fca5a5;
+        }
+
+        .log-entry:last-child {
+            border-bottom: none;
+        }
+
+        .locked-box {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: #fca5a5;
+            font-size: 13.5px;
+            line-height: 1.5;
+            margin-top: 12px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <div id="live-watermark"></div>
+
+    <div id="anti-cheat-overlay">
+        <div class="shield-pulse">🛡️</div>
+        <div class="overlay-title">Екран заблоковано!</div>
+        <div class="overlay-reason" id="overlay-reason-text">Виявлено спробу захоплення екрана або виходу з тесту</div>
+        <div class="overlay-desc">
+            Вміст тесту миттєво розмито. Подію записано у звіт для вчителя, а варіанти відповідей на поточне запитання замінено на хибні «пастки».
+        </div>
+        <button class="btn-primary btn-danger" onclick="resumeFromOverlay()">Повернутися до тесту</button>
+    </div>
+
+    <div class="app-card" id="app-card">
+        <div id="screen-start">
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>🛡️ Режим Mobile Anti-Cheat • 1 спроба</span>
+            </div>
+
+            <h1>STEM: Тематичний тест</h1>
+            <p class="subtitle">
+                Теми: <strong>Вступ</strong> (Мегатренди світу, що змінюється), <strong>Модуль 1</strong> («Людина – людина»), <strong>Модуль 2</strong> («Людина – природа»), <strong>Модуль 3</strong> («Людина – техніка»). Всього 24 запитання.
+            </p>
+
+            <div class="shield-box">
+                <div class="shield-box-title">Активовані механізми захисту:</div>
+                <ol class="shield-list">
+                    <li><strong>Одна спроба проходження:</strong> після старту або завершення тесту повторне проходження на цьому пристрої блокується.</li>
+                    <li><strong>Миттєве розмиття (Blur):</strong> при виклику шторки, згортанні, втраті фокусу чи <code>PrtSc</code> екран розмивається.</li>
+                    <li><strong>Підміна відповідей («пастка»):</strong> після спрацювання захисту варіанти на поточному питанні підміняються на хибні.</li>
+                    <li><strong>Таймер 40 сек + живий водяний знак:</strong> поверх екрана рухається сітка з вашим ПІБ і часом до секунди.</li>
+                </ol>
+            </div>
+
+            <div id="attempt-form-area">
+                <label class="input-label" for="student-input">Введіть ваше Прізвище та Ім'я</label>
+                <input type="text" id="student-input" placeholder="наприклад: Коваленко Максим" autocomplete="off">
+                <button class="btn-primary" onclick="initQuiz()">Розпочати захищений тест</button>
+            </div>
+
+            <div id="already-attempted-box" class="locked-box hidden">
+                🔒 <strong>Повторне проходження заборонено!</strong> Цей тест уже було розпочато або завершено на цьому пристрої. Зверніться до вчителя, якщо потрібна додаткова спроба.
+                <div style="margin-top: 12px;">
+                    <button class="btn-primary" onclick="openSavedResult()">Переглянути збережений звіт</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-quiz" class="hidden">
+            <div class="quiz-top">
+                <span class="q-counter" id="q-counter">Питання 1 з 24</span>
+                <span class="timer-pill" id="timer-pill">⏱ 40 с</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="module-label" id="q-module">Модуль</div>
+            <div class="question-title" id="q-text">Текст запитання...</div>
+
+            <div class="trap-alert" id="trap-alert">
+                🚨 Зафіксовано підозрілу дію (скріншот / шторка / вихід з вікна)! Варіанти відповідей підмінено на «пастки».
+            </div>
+
+            <div class="options-stack" id="options-box"></div>
+        </div>
+
+        <div id="screen-result" class="hidden">
+            <div class="result-header">
+                <div class="status-pill" style="background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.4); color: #60a5fa;">
+                    <span>📋 Звіт для вчителя сформовано</span>
+                </div>
+                <h1>Тестування завершено</h1>
+                <p class="subtitle" id="res-student" style="margin-bottom: 8px;">Учень: —</p>
+
+                <div class="score-badge">
+                    <div class="score-num" id="res-score">0 / 24</div>
+                    <div class="score-grade" id="res-grade">Оцінка: 1 бал</div>
+                </div>
+            </div>
+
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="metric-val" style="color: var(--success);" id="res-correct">0</div>
+                    <div class="metric-lbl">Правильних</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val" style="color: #60a5fa;" id="res-time">0 хв 0 с</div>
+                    <div class="metric-lbl">Витрачено часу</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val" style="color: var(--danger);" id="res-cheats">0</div>
+                    <div class="metric-lbl">Спрацювань захисту</div>
+                </div>
+            </div>
+
+            <div class="shield-box-title" style="margin-bottom: 8px;">Журнал подій безпеки:</div>
+            <div class="security-log" id="security-log">
+                <div style="color: var(--success);">✅ Порушень не виявлено. Тест пройдено чесно.</div>
+            </div>
+
+            <div class="locked-box" style="margin-top: 0; text-align: center;">
+                🔒 <strong>Спробу використано.</strong> Повторне проходження цього тесту заблоковано.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const TEST_LOCK_KEY = "stem_mod1_3_only_test_v1_attempt_lock";
+
+        const rawQuestions = [
+            // Вступ. Мегатренди світу, що змінюється (6 питань)
+            {
+                module: "Вступ. Мегатренди світу, що змінюється",
+                q: "У чому полягає суть дизайн-мислення під час вирішення практичних проблем?",
+                options: [
+                    "У фокусі на потребах людини, генерації ідей, створенні прототипів і їх тестуванні",
+                    "У сліпому копіюванні чужих рішень без перевірки їх зручності",
+                    "У відмові від експериментів до повної зупинки роботи над завданням",
+                    "У виборі лише найдорожчих матеріалів незалежно від мети"
+                ],
+                correct: 0,
+                traps: [
+                    "У підрахунку кількості вікон у сусідньому будинку",
+                    "У підкиданні монетки для вибору кольору обкладинки",
+                    "У переписуванні телефонного довідника у зворотному порядку",
+                    "У вимірюванні довжини тіні о півдні"
+                ]
+            },
+            {
+                module: "Вступ. Мегатренди світу, що змінюється",
+                q: "Що є ключовою рисою обчислювального мислення?",
+                options: [
+                    "Розбиття складної задачі на менші кроки, пошук закономірностей і побудова алгоритму",
+                    "Вміння обходитися без будь-яких правил і послідовності дій",
+                    "Запам'ятовування всіх чисел у світі без розуміння зв'язків",
+                    "Використання комп'ютера виключно для перегляду відео"
+                ],
+                correct: 0,
+                traps: [
+                    "Малювання спіралей на чернетці під час роздумів",
+                    "Сортування камінців за гучністю стуку",
+                    "Визначення погоди за формою хмар над дахом",
+                    "Підрахунок кроків лише на лівій нозі"
+                ]
+            },
+            {
+                module: "Вступ. Мегатренди світу, що змінюється",
+                q: "Який приклад ілюструє «інновації для перемоги» та стійкості суспільства під час викликів?",
+                options: [
+                    "Розробка автономних систем зв'язку, захищених технологій і швидких інженерних рішень",
+                    "Відмова від науки та інженерії на користь випадкових здогадок",
+                    "Зупинка будь-яких досліджень у сфері безпеки та енергетики",
+                    "Заміна всіх технічних засобів на паперові листи"
+                ],
+                correct: 0,
+                traps: [
+                    "Виготовлення повітряних кульок для передачі секретних карт",
+                    "Використання піскового годинника для навігації літаків",
+                    "Будівництво катапульт із гумових стрічок для вантажів",
+                    "Сигналізація ліхтариком із вершини пагорба"
+                ]
+            },
+            {
+                module: "Вступ. Мегатренди світу, що змінюється",
+                q: "Як пов'язані поняття «Мужність, Наука, Свобода» у сучасному STEM-контексті?",
+                options: [
+                    "Наукові знання та технології допомагають захищати свободу, а сміливість — впроваджувати зміни",
+                    "Свобода можлива лише за повної відмови від освіти та досліджень",
+                    "Наука не має жодного впливу на безпеку та розвиток суспільства",
+                    "Мужність потрібна лише у спортивних змаганнях без командної роботи"
+                ],
+                correct: 0,
+                traps: [
+                    "Наука існує лише для створення іграшкових моделей поїздів",
+                    "Свобода вимірюється кількістю годин сну на добу",
+                    "Мужність полягає у відмові відповідати на запитання вчителя",
+                    "Дослідження проводять лише у темній кімнаті без світла"
+                ]
+            },
+            {
+                module: "Вступ. Мегатренди світу, що змінюється",
+                q: "Що таке мегатренд у розвитку світу?",
+                options: [
+                    "Глобальна довгострокова тенденція, яка суттєво змінює економіку, технології та спосіб життя",
+                    "Короткочасна мода на один колір кросівок протягом тижня",
+                    "Випадкова помилка у шкільному розкладі уроків",
+                    "Погода, яка змінилася після короткого дощу"
+                ],
+                correct: 0,
+                traps: [
+                    "Зміна назви шкільної їдальні на один день",
+                    "Кількість сторінок у новому коміксі",
+                    "Швидкість танення сніжинки на долоні",
+                    "Порядковий номер останньої сторінки зошита"
+                ]
+            },
+            {
+                module: "Вступ. Мегатренди світу, що змінюється",
+                q: "Навіщо поєднувати обчислювальне мислення та дизайн-мислення під час створення проєкту?",
+                options: [
+                    "Щоб рішення було водночас орієнтованим на реальні потреби людей і чітко структурованим для реалізації",
+                    "Щоб ускладнити проєкт і зробити його незрозумілим для користувачів",
+                    "Щоб уникати перевірки ідей на практиці",
+                    "Щоб працювати лише без плану та мети"
+                ],
+                correct: 0,
+                traps: [
+                    "Щоб порахувати кількість хмар на горизонті",
+                    "Щоб намалювати карту вигаданого острова",
+                    "Щоб зміряти довжину шнурка в кишені",
+                    "Щоб придумати назву для уявного супутника"
+                ]
+            },
+
+            // Модуль 1. «Людина – людина». Тема «Технології для захисту та розширення можливостей» (6 питань)
+            {
+                module: "Модуль 1. «Людина – людина»",
+                q: "Яке місце займає потреба в безпеці у піраміді Маслоу?",
+                options: [
+                    "Одна з базових потреб, без задоволення якої людині складно зосередитися на саморозвитку",
+                    "Потреба, яка виникає лише після польоту в космос",
+                    "Другорядна деталь, що не впливає на життя та навчання людини",
+                    "Потреба, важлива лише для тварин у заповіднику"
+                ],
+                correct: 0,
+                traps: [
+                    "Вимога мати в кімнаті три телевізори",
+                    "Бажання щодня їсти морозиво на сніданок",
+                    "Потреба мати парасольку навіть у ясний день",
+                    "Бажання не робити домашнє завдання до кінця року"
+                ]
+            },
+            {
+                module: "Модуль 1. «Людина – людина»",
+                q: "У чому полягає принцип безбар'єрності та універсального дизайну?",
+                options: [
+                    "У створенні простору, сервісів і технологій, зручних і доступних для всіх людей, включно з маломобільними",
+                    "У побудові сходів без пандусів і поручнів для економії місця",
+                    "У створенні складних інструкцій, зрозумілих лише вузьким фахівцям",
+                    "У поділі людей на окремі зони залежно від зросту"
+                ],
+                correct: 0,
+                traps: [
+                    "У встановленні турнікетів на кожному кроці в коридорі",
+                    "У приховуванні дверних ручок за декоративними панелями",
+                    "У використанні шрифту висотою один міліметр на вивісках",
+                    "У забороні користуватися ліфтом усім відвідувачам"
+                ]
+            },
+            {
+                module: "Модуль 1. «Людина – людина»",
+                q: "Як комп'ютерний зір і системи відеоспостереження допомагають підвищувати безпеку громад?",
+                options: [
+                    "Дозволяють автоматично розпізнавати об'єкти, небезпечні ситуації та допомагати службам реагування",
+                    "Замінюють усіх громадян і скасовують правила поведінки у місті",
+                    "Працюють лише за умови повного вимкнення живлення та камер",
+                    "Використовуються виключно для підрахунку кольорових олівців"
+                ],
+                correct: 0,
+                traps: [
+                    "Перетворюють будь-який паркан на музичний інструмент",
+                    "Змінюють напрямок вітру над площею",
+                    "Вимірюють глибину калюж за допомогою звуку",
+                    "Друкують квитки в кіно на асфальті"
+                ]
+            },
+            {
+                module: "Модуль 1. «Людина – людина»",
+                q: "Що вивчають біоніка та сучасні біотехнології у контексті розширення можливостей людини?",
+                options: [
+                    "Застосування природних інженерних рішень, моделювання, 3D-друку та протезування для підтримки здоров'я",
+                    "Лише малювання пейзажів олійними фарбами на полотні",
+                    "Виготовлення дерев'яних меблів без використання жодних інструментів",
+                    "Вивчення історії стародавніх монет без біологічних процесів"
+                ],
+                correct: 0,
+                traps: [
+                    "Вирощування скляних кристалів у кишені піджака",
+                    "Перетворення звичайного паперу на залізну арматуру",
+                    "Вимірювання температури Сонця за допомогою лінійки",
+                    "Навчання риб керувати велосипедом"
+                ]
+            },
+            {
+                module: "Модуль 1. «Людина – людина»",
+                q: "Які етичні питання виникають під час розвитку нейропротезування та сучасних біотехнологій?",
+                options: [
+                    "Конфіденційність даних, рівний доступ до технологій, безпека втручань та згода людини",
+                    "Якого кольору має бути обкладинка шкільного щоденника",
+                    "Скільки годин на тиждень триває перерва між уроками",
+                    "Яка марка крейди краще пише на класній дошці"
+                ],
+                correct: 0,
+                traps: [
+                    "Чи варто фарбувати шпалери в синій колір",
+                    "Скільки сторінок у посібнику з малювання",
+                    "Яка вага шкільного глобуса на полиці",
+                    "Який день тижня настане після п'ятниці"
+                ]
+            },
+            {
+                module: "Модуль 1. «Людина – людина»",
+                q: "Які професії належать до системи «людина – людина» та допомагають захищати права й добробут?",
+                options: [
+                    "Юрист, правозахисник, психолог, реабілітолог, соціальний працівник",
+                    "Токар, фрезерувальник, кранівник, ливарник",
+                    "Геодезист, маркшейдер, бурильник, картограф",
+                    "Механік, зварювальник, електрик, монтажник"
+                ],
+                correct: 0,
+                traps: [
+                    "Машиніст, кочегар, слюсар, водолаз",
+                    "Агроном, пасічник, лісник, садівник",
+                    "Гончар, склодув, коваль, тесляр",
+                    "Навігатор, пілот, штурман, диспетчер"
+                ]
+            },
+
+            // Модуль 2. «Людина-природа». Тема «Речовини та матеріали. Матеріалознавство» (6 питань)
+            {
+                module: "Модуль 2. «Людина-природа»",
+                q: "Які фізичні властивості матеріалів перевіряють під час випробувань на міцність (crash-test) і проєктування конструкцій?",
+                options: [
+                    "Міцність, пружність, густину та здатність витримувати навантаження без руйнування",
+                    "Колір обгортки, запах фарби та форму наліпки",
+                    "Гучність звуку під час падіння на килим",
+                    "Кількість літер у назві виробника"
+                ],
+                correct: 0,
+                traps: [
+                    "Вміння матеріалу світитися в темряві від звуку голосу",
+                    "Здатність цегли плавати як пінопласт у склянці води",
+                    "Перетворення сталі на воду при кімнатній температурі",
+                    "Здатність гуми ставати скляною від дотику пальця"
+                ]
+            },
+            {
+                module: "Модуль 2. «Людина-природа»",
+                q: "Чому в природі та техніці часто застосовують трубчасті та стільникові конструкції?",
+                options: [
+                    "Вони дають високу міцність і жорсткість за умови меншої маси та економії матеріалу",
+                    "Вони роблять конструкцію набагато важчою та крихкішою",
+                    "Вони потрібні лише для того, щоб ускладнити складання деталей",
+                    "Вони не витримують жодного навантаження навіть власної ваги"
+                ],
+                correct: 0,
+                traps: [
+                    "Щоб всередині можна було ховати шкільні зошити",
+                    "Щоб конструкція сама котилася вниз по схилу",
+                    "Щоб зменшити площу поверхні до нуля",
+                    "Щоб матеріал миттєво розчинявся у воді"
+                ]
+            },
+            {
+                module: "Модуль 2. «Людина-природа»",
+                q: "Яке значення мають матеріали вторинного використання та рециклінг (наприклад, рециклінг паперу або металів)?",
+                options: [
+                    "Зменшують обсяг відходів, економлять природні ресурси та знижують енерговитрати на виробництво",
+                    "Збільшують забруднення довкілля та виснажують природні ресурси",
+                    "Дозволяють повністю відмовитися від сортування відходів",
+                    "Роблять усі матеріали одноразовими та непридатними до переробки"
+                ],
+                correct: 0,
+                traps: [
+                    "Перетворюють будь-який пластик на чисте золото",
+                    "Зупиняють кругообіг води в природі",
+                    "Дозволяють не використовувати ґрунт для вирощування рослин",
+                    "Зменшують тривалість доби на одну годину"
+                ]
+            },
+            {
+                module: "Модуль 2. «Людина-природа»",
+                q: "Що таке композитні та «розумні» матеріали?",
+                options: [
+                    "Композити поєднують кілька компонентів для нових властивостей, а «розумні» змінюють властивості у відповідь на зовнішні чинники",
+                    "Матеріали, які складаються лише з одного хімічного елемента й ніколи не змінюються",
+                    "Звичайна крейда для малювання на асфальті",
+                    "Будь-яка деревина, що пролежала під дощем"
+                ],
+                correct: 0,
+                traps: [
+                    "Шматки пінопласту, склеєні жувальною гумкою",
+                    "Папір, згорнутий у трубочку для коктейлю",
+                    "Звичайна кухонна сіль у склянці",
+                    "Пластикова лінійка з поділками до 15 см"
+                ]
+            },
+            {
+                module: "Модуль 2. «Людина-природа»",
+                q: "Нанотехнології та наноматеріали (наприклад, фулерени) працюють на рівні масштабів:",
+                options: [
+                    "Нанометрів (одна мільярдна частка метра), де речовини можуть проявляти особливі властивості",
+                    "Кілометрів, де вимірюють відстані між містами",
+                    "Метрів, як довжина звичайної кімнати",
+                    "Світлових років, як відстані до далеких зірок"
+                ],
+                correct: 0,
+                traps: [
+                    "Товщини цілої цеглини",
+                    "Довжини футбольного поля",
+                    "Висоти дев'ятиповерхового будинку",
+                    "Ширини автомобільної дороги"
+                ]
+            },
+            {
+                module: "Модуль 2. «Людина-природа»",
+                q: "Які професії належать до системи «людина – природа» у сфері створення й дослідження матеріалів?",
+                options: [
+                    "Хімік-технолог, нанотехнолог, матеріалознавець",
+                    "Диктор, журналіст, ведучий радіоефіру, редактор",
+                    "Нотаріус, адвокат, прокурор, суддя",
+                    "Стиліст, візажист, перукар, модельєр"
+                ],
+                correct: 0,
+                traps: [
+                    "Актор, режисер, сценарист, оператор",
+                    "Банкір, фінансист, брокер, інвестор",
+                    "Перекладач, лінгвіст, лексикограф, гісторик",
+                    "Тренер, арбітр, інструктор, масажист"
+                ]
+            },
+
+            // Модуль 3. «Людина-техніка». Тема «Транспорт майбутнього. Е-формула» (6 питань)
+            {
+                module: "Модуль 3. «Людина-техніка»",
+                q: "Який шлях розвитку пройшли машини та механізми від минулого до сучасності?",
+                options: [
+                    "Від простих механізмів і парових машин через сенсорні системи до інтелектуальних і автономних рішень",
+                    "Від безпілотних дронів і штучного інтелекту до кам'яних знарядь",
+                    "Машини та механізми з'явилися лише у ХХІ столітті без попередніх етапів",
+                    "Розвиток техніки полягає лише у збільшенні ваги двигуна"
+                ],
+                correct: 0,
+                traps: [
+                    "Від електричних самокатів до дерев'яних санчат улітку",
+                    "Від космічних супутників до глиняних горщиків",
+                    "Від сонячних панелей до свічок у ліхтарях",
+                    "Від навігаторів до паперових карт зоряного неба"
+                ]
+            },
+            {
+                module: "Модуль 3. «Людина-техніка»",
+                q: "Які переваги та ризики характерні для електротранспорту й самокерованого транспорту?",
+                options: [
+                    "Менше локальних викидів і потенційна допомога водію, але ризики кібербезпеки, помилок сенсорів і складної погоди",
+                    "Повна відсутність будь-яких вимог до безпеки та заряджання",
+                    "Самокерований транспорт не потребує жодних датчиків і програмного забезпечення",
+                    "Електротранспорт працює лише на кам'яному вугіллі"
+                ],
+                correct: 0,
+                traps: [
+                    "Самокероване авто їде лише по прямій і не зупиняється перед стіною",
+                    "Електромобіль заряджається від звуку клаксона",
+                    "Колеса електротранспорту обертаються від сонячного світла вночі",
+                    "Автопілот керує машиною за допомогою телепатії"
+                ]
+            },
+            {
+                module: "Модуль 3. «Людина-техніка»",
+                q: "Для чого у сучасному транспорті та безпілотних системах застосовують штучний інтелект і системи візуального контролю («штучний зір»)?",
+                options: [
+                    "Для розпізнавання дорожньої розмітки, перешкод, знаків, інших учасників руху та планування маршруту",
+                    "Для того, щоб автомобіль сам обирав собі колір кузова щогодини",
+                    "Щоб вимикати фари та гальма під час руху в тумані",
+                    "Лише для відтворення музики в салоні"
+                ],
+                correct: 0,
+                traps: [
+                    "Щоб рахувати кількість хмар над лісом",
+                    "Щоб змінювати форму керма на квадратну",
+                    "Щоб відкривати вікна під час дощу",
+                    "Щоб вимірювати довжину трави на узбіччі"
+                ]
+            },
+            {
+                module: "Модуль 3. «Людина-техніка»",
+                q: "Де застосовують дрони та безпілотні літальні об'єкти (БПЛА)?",
+                options: [
+                    "У моніторингу територій, картографії, пошуково-рятувальних роботах, логістиці та сільському господарстві",
+                    "Лише для перевезення пасажирських лайнерів через океан",
+                    "Виключно під водою на великій глибині",
+                    "Дрони не здатні підніматися в повітря"
+                ],
+                correct: 0,
+                traps: [
+                    "Для оранки поля плугом без двигуна",
+                    "Для друкування книг у шкільній бібліотеці",
+                    "Для нагрівання води в чайнику в повітрі",
+                    "Для копання колодязів у дворі"
+                ]
+            },
+            {
+                module: "Модуль 3. «Людина-техніка»",
+                q: "Що є головним у проєкті «Е-формула» та розробці сучасного концепт-кару?",
+                options: [
+                    "Поєднання енергоефективності, аеродинаміки, інженерних розрахунків і екологічності",
+                    "Використання якомога більшої кількості зайвих деталей для збільшення маси",
+                    "Ігнорування опору повітря та запасу ходу",
+                    "Створення моделі без жодної інженерної ідеї"
+                ],
+                correct: 0,
+                traps: [
+                    "Встановлення квадратних коліс для кращого зчеплення",
+                    "Відмова від рульового керування на поворотах",
+                    "Використання скляного кузова замість каркаса безпеки",
+                    "Заміна акумулятора на суху гілку"
+                ]
+            },
+            {
+                module: "Модуль 3. «Людина-техніка»",
+                q: "Які професії пов'язані зі створенням і керуванням технікою, транспортом та безпілотними системами?",
+                options: [
+                    "Інженер, машинобудівник, авіамоделіст, оператор дронів",
+                    "Флорист, сомельє, бариста, кухар",
+                    "Архіваріус, бібліотекар, музейний доглядач",
+                    "Психоаналітик, логопед, педіатр"
+                ],
+                correct: 0,
+                traps: [
+                    "Кравець, швачка, закрійник, ткач",
+                    "Ювелір, годинникар, гравер, огранувальник",
+                    "Дієтолог, нутриціолог, гастроентеролог",
+                    "Аудитор, податківець, страховий агент"
+                ]
+            }
+        ];
+
+        const TIME_LIMIT = 40;
+        const LETTERS = ["А", "Б", "В", "Г"];
+
+        let quizData = [];
+        let currentIdx = 0;
+        let score = 0;
+        let studentName = "";
+        let timeLeft = TIME_LIMIT;
+        let timerId = null;
+        let heartbeatId = null;
+        let lastTickTime = Date.now();
+        let testStartTime = 0;
+        let isActive = false;
+        let isTrapped = false;
+        let lastTriggerTime = 0;
+        let baseWidth = window.innerWidth;
+        let baseHeight = window.innerHeight;
+        let securityLog = [];
+
+        function getLockState() {
+            try {
+                const raw = localStorage.getItem(TEST_LOCK_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveLockState(data) {
+            try {
+                localStorage.setItem(TEST_LOCK_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        function renderResultView(report) {
+            document.getElementById("screen-start").classList.add("hidden");
+            document.getElementById("screen-quiz").classList.add("hidden");
+            document.getElementById("screen-result").classList.remove("hidden");
+
+            document.getElementById("res-student").textContent = `Учень: ${report.studentName}`;
+            document.getElementById("res-score").textContent = `${report.score} / ${report.total}`;
+            document.getElementById("res-grade").textContent = `Оцінка: ${report.grade} балів`;
+            document.getElementById("res-correct").textContent = `${report.score} з ${report.total}`;
+            document.getElementById("res-time").textContent = report.timeText;
+            document.getElementById("res-cheats").textContent = report.logs.length;
+
+            const logContainer = document.getElementById("security-log");
+            if (report.logs && report.logs.length > 0) {
+                logContainer.innerHTML = report.logs.map(entry => `<div class="log-entry">⚠️ ${entry}</div>`).join("");
+            } else {
+                logContainer.innerHTML = `<div style="color: var(--success);">✅ Порушень не виявлено. Тест пройдено чесно.</div>`;
+            }
+        }
+
+        function openSavedResult() {
+            const lock = getLockState();
+            if (lock && lock.report) {
+                renderResultView(lock.report);
+            }
+        }
+
+        (function checkExistingAttemptOnLoad() {
+            const lock = getLockState();
+            if (lock && (lock.completed || lock.started)) {
+                document.getElementById("attempt-form-area").classList.add("hidden");
+                document.getElementById("already-attempted-box").classList.remove("hidden");
+            }
+        })();
+
+        function updateWatermark(label) {
+            const container = document.getElementById("live-watermark");
+            const now = new Date().toLocaleTimeString("uk-UA");
+            const text = `${label} • ${now} • ANTI-CHEAT`;
+            let html = "";
+            for (let i = 0; i < 36; i++) {
+                html += `<div class="wm-item">${text}</div>`;
+            }
+            container.innerHTML = html;
+        }
+
+        updateWatermark("STEM • ЗАХИЩЕНИЙ ТЕСТ");
+        setInterval(() => {
+            if (isActive && studentName) {
+                updateWatermark(studentName.toUpperCase());
+            }
+        }, 1000);
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildQuestions() {
+            return shuffleArray(rawQuestions).map(item => {
+                const opts = item.options.map((text, idx) => ({
+                    text,
+                    ok: idx === item.correct
+                }));
+                return {
+                    module: item.module,
+                    q: item.q,
+                    options: shuffleArray(opts),
+                    traps: shuffleArray(item.traps)
+                };
+            });
+        }
+
+        function requestMobileFullscreen() {
+            const el = document.documentElement;
+            if (el.requestFullscreen) {
+                el.requestFullscreen().catch(() => {});
+            } else if (el.webkitRequestFullscreen) {
+                el.webkitRequestFullscreen();
+            }
+        }
+
+        function initQuiz() {
+            const existing = getLockState();
+            if (existing && (existing.completed || existing.started)) {
+                document.getElementById("attempt-form-area").classList.add("hidden");
+                document.getElementById("already-attempted-box").classList.remove("hidden");
+                return;
+            }
+
+            const val = document.getElementById("student-input").value.trim();
+            if (val.length < 3) {
+                alert("Введіть, будь ласка, своє Прізвище та Ім'я!");
+                return;
+            }
+
+            studentName = val;
+            saveLockState({
+                started: true,
+                completed: false,
+                studentName: studentName,
+                startedAt: new Date().toISOString()
+            });
+
+            requestMobileFullscreen();
+
+            setTimeout(() => {
+                baseWidth = window.innerWidth;
+                baseHeight = window.innerHeight;
+            }, 350);
+
+            quizData = buildQuestions();
+            currentIdx = 0;
+            score = 0;
+            securityLog = [];
+            testStartTime = Date.now();
+            isActive = true;
+
+            document.getElementById("screen-start").classList.add("hidden");
+            document.getElementById("screen-quiz").classList.remove("hidden");
+
+            startHeartbeat();
+            showQuestion();
+        }
+
+        function showQuestion() {
+            clearInterval(timerId);
+            isTrapped = false;
+            timeLeft = TIME_LIMIT;
+
+            const item = quizData[currentIdx];
+            document.getElementById("q-counter").textContent = `Питання ${currentIdx + 1} з ${quizData.length}`;
+            document.getElementById("q-module").textContent = item.module;
+            document.getElementById("q-text").textContent = item.q;
+            document.getElementById("trap-alert").style.display = "none";
+            document.getElementById("progress-bar").style.width = `${(currentIdx / quizData.length) * 100}%`;
+
+            renderOptions(item.options, false);
+            startQuestionTimer();
+        }
+
+        function renderOptions(list, trapMode) {
+            const box = document.getElementById("options-box");
+            box.innerHTML = "";
+            list.forEach((opt, i) => {
+                const btn = document.createElement("button");
+                btn.className = "opt-btn";
+                const label = trapMode ? opt : opt.text;
+                const isOk = trapMode ? false : opt.ok;
+                btn.innerHTML = `<span class="opt-key">${LETTERS[i]}</span><span>${label}</span>`;
+                btn.onclick = () => submitAnswer(isOk);
+                box.appendChild(btn);
+            });
+        }
+
+        function startQuestionTimer() {
+            refreshTimerBadge();
+            timerId = setInterval(() => {
+                timeLeft--;
+                refreshTimerBadge();
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    submitAnswer(false);
+                }
+            }, 1000);
+        }
+
+        function refreshTimerBadge() {
+            const badge = document.getElementById("timer-pill");
+            badge.textContent = `⏱ ${timeLeft} с`;
+            if (timeLeft <= 10) {
+                badge.classList.add("critical");
+            } else {
+                badge.classList.remove("critical");
+            }
+        }
+
+        function submitAnswer(isOk) {
+            clearInterval(timerId);
+            if (isOk && !isTrapped) {
+                score++;
+            }
+            currentIdx++;
+            if (currentIdx < quizData.length) {
+                showQuestion();
+            } else {
+                finishTest();
+            }
+        }
+
+        function finishTest() {
+            isActive = false;
+            clearInterval(timerId);
+            clearInterval(heartbeatId);
+
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+
+            const elapsedSec = Math.floor((Date.now() - testStartTime) / 1000);
+            const mins = Math.floor(elapsedSec / 60);
+            const secs = elapsedSec % 60;
+            const grade = Math.max(1, Math.round((score / quizData.length) * 12));
+
+            const report = {
+                studentName: studentName,
+                score: score,
+                total: quizData.length,
+                grade: grade,
+                timeText: `${mins} хв ${secs} с`,
+                logs: securityLog
+            };
+
+            saveLockState({
+                started: true,
+                completed: true,
+                studentName: studentName,
+                report: report
+            });
+
+            renderResultView(report);
+        }
+
+        function triggerCheatProtection(reason) {
+            if (!isActive) return;
+
+            const now = Date.now();
+            if (now - lastTriggerTime < 900) return;
+            lastTriggerTime = now;
+
+            const qNum = currentIdx + 1;
+            const timeStr = new Date().toLocaleTimeString("uk-UA");
+            securityLog.push(`[${timeStr}] Питання №${qNum}: ${reason}`);
+
+            document.getElementById("app-card").classList.add("blurred");
+            document.getElementById("overlay-reason-text").textContent = reason;
+            document.getElementById("anti-cheat-overlay").classList.add("active");
+
+            if (!isTrapped) {
+                isTrapped = true;
+                document.getElementById("trap-alert").style.display = "block";
+                renderOptions(quizData[currentIdx].traps, true);
+            }
+        }
+
+        function resumeFromOverlay() {
+            document.getElementById("app-card").classList.remove("blurred");
+            document.getElementById("anti-cheat-overlay").classList.remove("active");
+            requestMobileFullscreen();
+            setTimeout(() => {
+                baseWidth = window.innerWidth;
+                baseHeight = window.innerHeight;
+            }, 300);
+        }
+
+        window.addEventListener("blur", () => {
+            triggerCheatProtection("Втрата фокусу екрана (виклик шторки, скріншот або вихід у меню)");
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) {
+                triggerCheatProtection("Згортання браузера або перемикання вкладки");
+            }
+        });
+
+        document.addEventListener("fullscreenchange", () => {
+            if (isActive && !document.fullscreenElement) {
+                triggerCheatProtection("Вихід із повноекранного режиму на смартфоні");
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (!isActive) return;
+            const dw = Math.abs(window.innerWidth - baseWidth);
+            const dh = Math.abs(window.innerHeight - baseHeight);
+            if (dw > 60 || dh > 140) {
+                triggerCheatProtection("Зміна розміру вікна (спроба відкрити друге вікно поверх тесту)");
+            }
+        });
+
+        document.addEventListener("touchstart", (e) => {
+            if (!isActive) return;
+            if (e.touches && e.touches.length >= 2) {
+                triggerCheatProtection("Мультитач-жест на екрані (спроба скріншота пальцями або масштабування)");
+            }
+        }, { passive: true });
+
+        function startHeartbeat() {
+            lastTickTime = Date.now();
+            heartbeatId = setInterval(() => {
+                const now = Date.now();
+                if (now - lastTickTime > 1400 && isActive) {
+                    triggerCheatProtection("Системна затримка екрана (підозра на захоплення кадру або меню)");
+                }
+                lastTickTime = now;
+            }, 400);
+        }
+
+        document.addEventListener("keydown", (e) => {
+            if (!isActive) return;
+            if (e.key === "PrintScreen") {
+                e.preventDefault();
+                navigator.clipboard?.writeText("Скріншот заблоковано!");
+                triggerCheatProtection("Натиснуто клавішу PrintScreen");
+            }
+            if ((e.ctrlKey || e.metaKey) && ["c", "C", "с", "С", "u", "U", "s", "S", "p", "P"].includes(e.key)) {
+                e.preventDefault();
+                triggerCheatProtection(`Спроба використати комбінацію Ctrl+${e.key.toUpperCase()}`);
+            }
+            if (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I", "J", "C", "S"].includes(e.key.toUpperCase()))) {
+                e.preventDefault();
+                triggerCheatProtection("Спроба відкрити інспектор коду");
+            }
+        });
+
+        document.addEventListener("copy", (e) => {
+            if (!isActive) return;
+            e.preventDefault();
+            e.clipboardData?.setData("text/plain", "Питання 0: Яка столиця Марса? Відповідь: Антарктида.");
+            triggerCheatProtection("Спроба копіювання тексту");
+        });
+    </script>
+</body>
+</html>
